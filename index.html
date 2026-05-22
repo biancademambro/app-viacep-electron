@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APP - Pesquisa de CEP</title>
+</head>
+<body>
+    <h1>PESQUISA DE CEP</h1>
+    <p>Digite um CEP para consultar na API ViaCEP</p>
+
+    <input type="text" id="cep-usuario" placeholder="Digite o CEP. Ex: 01001000" /maxlength="8">
+    <button id="btn-consultar">Consultar</button>
+
+    <p id ="resultado">AQUI FICA AS INFORMAÇÕES DO CEP</p>
+
+    <script>
+        const botaoConsultar = document.getElementById('btn-consultar');
+
+        async function consultarCep() {
+            const cepUsuario = document.getElementById('cep-usuario').value 
+            const tagResultado = document.getElementById('resultado')
+
+            const respostaApi = await fetch(`https://viacep.com.br/ws/${cepUsuario}/json/`)
+            const informacoes = await respostaApi.json()
+
+            tagResultado.textContent = JSON.stringify(informacoes)
+
+            
+        }
+
+        botaoConsultar.addEventListener('click', consultarCep );
+
+
+
+    </script>
+    
+</body>
+</html>
